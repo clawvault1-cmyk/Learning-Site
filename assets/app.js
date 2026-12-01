@@ -13,10 +13,15 @@
   const slides=[...track.children],thumbs=[...g.querySelectorAll(".thumb")],dots=[...g.querySelectorAll(".dot")],count=g.querySelector(".gal-count");
   const step=()=>{const w=slides[0]?slides[0].getBoundingClientRect().width:track.clientWidth;const gap=parseFloat(getComputedStyle(track).columnGap)||parseFloat(getComputedStyle(track).gap)||0;return Math.max(w+gap,1);};
   const mark=i=>{thumbs.forEach((b,n)=>b.classList.toggle("on",n===i));dots.forEach((b,n)=>b.classList.toggle("on",n===i));if(count)count.textContent=(i+1)+" / "+slides.length;};
-  const go=i=>track.scrollTo({left:i*step(),behavior:reduce?"auto":"smooth"});
+  const current=()=>Math.min(slides.length-1,Math.max(0,Math.round(track.scrollLeft/(step()||1))));
+  const fit=i=>{const slide=slides[i];if(!slide)return;const h=slide.getBoundingClientRect().height;if(h>1)track.style.height=Math.ceil(h)+"px";};
+  const go=i=>{fit(i);track.scrollTo({left:i*step(),behavior:reduce?"auto":"smooth"});};
   thumbs.forEach((b,i)=>{if(!b.getAttribute("aria-label"))b.setAttribute("aria-label","Show image "+(i+1));b.addEventListener("click",()=>go(i));});
   dots.forEach((b,i)=>b.addEventListener("click",()=>go(i)));
-  track.addEventListener("scroll",()=>mark(Math.round(track.scrollLeft/step())),{passive:true});
+  track.addEventListener("scroll",()=>mark(current()),{passive:true});
+  track.addEventListener("scrollend",()=>fit(current()));
+  window.addEventListener("resize",()=>fit(current()));
+  fit(0);
  });
  function payhipKey(raw){
   const v=String(raw||"").trim();

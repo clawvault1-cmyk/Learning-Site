@@ -141,7 +141,7 @@ a[href^="mailto"]{white-space:nowrap}
 .faq p{margin:0 0 16px}
 .more{margin-top:24px}
 #kids{background:transparent;padding:8px 0 0}
-.kids-line{margin:0;background:var(--teal-50);border-radius:16px;padding:12px 14px}
+.kids-line{margin:0 0 24px;background:var(--teal-50);border-radius:16px;padding:12px 14px}
 .kids-line p{margin:0;font-weight:700}
 .kids-shots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .kids-shots a,.kids-shot{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;text-decoration:none}
@@ -301,6 +301,8 @@ footer.site .fine{margin-top:32px;padding-top:16px;border-top:1px solid rgba(255
  .slide{flex-basis:100%}
  .thumbs{display:flex}
  .kids-shots img{height:260px}
+ .kids-shot:first-child img{object-position:center 20%}
+ .kids-shot:last-child img{object-position:center 5%}
  .gal-nav{display:none}
  .plan-card{grid-template-columns:220px minmax(0,1fr);max-width:760px}
  .pack-card .mock{aspect-ratio:3/4}
@@ -336,8 +338,13 @@ footer.site .fine{margin-top:32px;padding-top:16px;border-top:1px solid rgba(255
  .card-actions{padding:16px 24px 24px}
  .prod-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,460px);gap:32px;align-items:start}
  .gallery{position:sticky;top:88px}
- .product-top{padding:24px 0 64px}
+ .product-top{padding:24px 0 0}
+ .product-top + .sec{padding-top:32px}
+ .gallery:has(.slide.page) .slide.cover{aspect-ratio:4/3}
+ .slide.cover img{padding:0}
  .thumbs{flex-wrap:wrap}
+ .plan-card{max-width:none}
+ #teach p,#teach .lead{max-width:none}
  .buybox h1{font-size:44px}
  .price-lg{font-size:36px}
  .band-grid{grid-template-columns:1fr 1fr;gap:48px}
