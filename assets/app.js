@@ -96,14 +96,6 @@
    else if(anyLive) el.hidden=true;
   }
  });
- document.querySelectorAll("[data-notify]").forEach(el=>{
-  if(!S.email){el.hidden=true;return;}
-  if(anyLive){el.hidden=true;return;}
-  const subject=el.dataset.notifySubject||"Tell me when checkout opens";
-  el.hidden=false;
-  const a=el.querySelector("a")||el;
-  if(a.tagName==="A") a.href="mailto:"+S.email+"?subject="+encodeURIComponent(subject);
- });
  document.querySelectorAll("[data-signin]").forEach(el=>{
   const url=String(S.storeSignInUrl||"").trim();
   const note=document.querySelector(".signin-note");
