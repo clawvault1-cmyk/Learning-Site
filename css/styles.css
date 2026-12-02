@@ -148,15 +148,40 @@ a[href^="mailto"]{white-space:nowrap}
 .kids-shots img{display:block;width:100%;height:120px;object-fit:cover;background:#fff}
 .kids-shot:first-child img{object-position:center 82%}
 .kids-shot:last-child img{object-position:center 32%}
-#problem{padding-bottom:8px}
-#say{padding-top:8px}
-@media(min-width:1024px){
- #problem{padding-top:0}
- #say{padding-bottom:96px}
-}
+.eyebrow{margin:0 0 8px;font-size:14px;font-weight:700;letter-spacing:.01em;color:var(--teal)}
+.hero-note{margin-top:12px}
+.narrow{max-width:40rem}
+.closer{font-weight:700;font-size:20px;line-height:1.35;max-width:40rem;margin-top:20px}
+.pull{background:var(--teal-50);border-radius:20px;padding:24px 24px 8px;max-width:42rem;margin-top:8px}
+.pull p{font-size:20px;line-height:1.45}
+.pull .source{font-size:14px;line-height:1.45}
+.source a{font-weight:600}
+.emphasis{font-weight:700}
+.built{display:grid;gap:22px;margin-top:8px}
+.built h3{font-size:18px;margin:0 0 4px}
+.built p{margin:0}
+.src{font-size:14px;font-weight:700}
+.standards{margin-top:28px;padding-top:16px;border-top:1px solid var(--line)}
+.sources{font-size:14px;line-height:1.6;max-width:70ch}
+.how-steps{list-style:none;padding:0;margin:8px 0 0;counter-reset:how;display:grid;gap:16px}
+.how-steps li{counter-increment:how;padding:4px 0 4px 52px;position:relative}
+.how-steps li:before{content:counter(how);position:absolute;left:0;top:2px;width:36px;height:36px;border-radius:50%;background:var(--marigold);color:var(--navy);font-family:Nunito,sans-serif;font-weight:800;display:grid;place-items:center}
+.cap{display:block;padding:8px 2px 0;font-size:14px;font-weight:700;color:var(--navy)}
+.pack-note{margin:8px 0 20px}
+.maker{text-align:center}
+.maker p{margin-left:auto;margin-right:auto}
+.soft{background:var(--teal-50)}
+.scene{display:grid;gap:24px;align-items:center}
+.scene-shot{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.scene-shot img{display:block;width:100%;height:280px;object-fit:cover;object-position:top center}
+.buybox .why-works h2{font-size:22px;margin:16px 0 8px}
+.why-works{margin-top:28px}
+.why-works .ticks{margin-top:8px}
+.why-works .ticks li{display:block}
+.plan-card .card-copy h3{font-size:22px;margin:0 0 6px}
 .say-grid{display:grid;gap:20px;align-items:center}
 .say-grid .label{font-weight:700;margin:0 0 8px}
-.say-grid blockquote,.prose blockquote,.details blockquote{margin:0 0 12px;padding:2px 0 2px 16px;border-left:4px solid var(--teal);font-weight:700}
+.say-grid blockquote,.prose blockquote,.details blockquote,.scene blockquote{margin:0 0 12px;padding:2px 0 2px 16px;border-left:4px solid var(--teal);font-weight:700}
 .say-grid p{margin:0}
 .facts{margin:0}
 
@@ -251,7 +276,9 @@ footer.site .fine{margin-top:32px;padding-top:16px;border-top:1px solid rgba(255
  .fold-problem{order:2}
  .hero-art{order:3}
  body{font-size:16px;line-height:1.55}
- .hero-copy h1{font-size:32px}
+ .hero-copy h1{font-size:26px}
+ .hero-art{display:none}
+ .kids-shots img{height:200px}
  .crumbs{padding-top:8px}
  .product-top{padding-top:0;padding-bottom:16px}
  .sec{padding:40px 0}
@@ -344,7 +371,11 @@ footer.site .fine{margin-top:32px;padding-top:16px;border-top:1px solid rgba(255
  .slide.cover img{padding:0}
  .thumbs{flex-wrap:wrap}
  .plan-card{max-width:none}
- #teach p,#teach .lead{max-width:none}
+ .built{grid-template-columns:1fr 1fr;gap:28px 40px}
+ .how-steps{grid-template-columns:repeat(3,1fr);gap:24px}
+ .scene{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px}
+ .scene-shot img{height:420px}
+ .pull p{font-size:22px}
  .buybox h1{font-size:44px}
  .price-lg{font-size:36px}
  .band-grid{grid-template-columns:1fr 1fr;gap:48px}
