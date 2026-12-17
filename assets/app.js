@@ -55,52 +55,34 @@
    item.status=payhipHref(urls[item.id]||"")?"available":"coming-soon";
   });
  }
- document.querySelectorAll("[data-when-live]").forEach(el=>{el.hidden=!anyLive;});
- document.querySelectorAll("[data-when-soon]").forEach(el=>{el.hidden=anyLive;});
+ function liveFor(key){
+  if(key==="weekly")return weeklyLive;
+  if(key==="packs")return checkoutLive;
+  if(key==="any")return anyLive;
+  return !!payhipHref(urls[key]||"");
+ }
+ document.querySelectorAll("[data-live]").forEach(el=>{el.hidden=!liveFor(el.dataset.live);});
+ document.querySelectorAll("[data-soon]").forEach(el=>{el.hidden=liveFor(el.dataset.soon);});
  const pixelOn=!!(S.metaPixelId&&/^\d{5,20}$/.test(String(S.metaPixelId)));
  document.querySelectorAll("[data-pixel-policy]").forEach(el=>{el.hidden=!pixelOn;});
  document.querySelectorAll("[data-pixel-off]").forEach(el=>{el.hidden=pixelOn;});
- function ensureStatus(el){
-  let line=el.parentElement && el.parentElement.querySelector(":scope > .status-line");
-  if(!line){
-   line=document.createElement("p");
-   line.className="status-line";
-   el.insertAdjacentElement("afterend",line);
-  }
-  return line;
- }
  function armBuy(el,raw){
   const href=payhipHref(raw),key=payhipKey(raw);
-  const line=ensureStatus(el);
-  if(href){
-   el.href=href;
-   el.classList.remove("disabled");
-   el.removeAttribute("aria-disabled");
-   el.textContent=el.dataset.label||"Buy now";
-   el.addEventListener("click",()=>trackBuy(el,key));
-   if(line)line.hidden=true;
-  }else{
-   el.removeAttribute("href");
-   el.classList.add("disabled");
-   el.setAttribute("aria-disabled","true");
-   el.textContent="Checkout opens soon";
-   el.addEventListener("click",e=>e.preventDefault());
-   if(line){
-    line.hidden=false;
-    line.textContent=S.availability||"Checkout opens soon. No payment is taken yet.";
-   }
-  }
+  if(!href){el.hidden=true;el.removeAttribute("href");return;}
+  el.hidden=false;
+  el.href=href;
+  el.classList.remove("disabled");
+  el.removeAttribute("aria-disabled");
+  if(el.dataset.label)el.textContent=el.dataset.label;
+  el.addEventListener("click",()=>trackBuy(el,key));
  }
- const mainBuy=document.querySelector(".buybox .btn.buy"),bar=document.querySelector(".buybar");
- if(mainBuy&&bar)new IntersectionObserver(([e])=>{bar.hidden=e.isIntersecting;}).observe(mainBuy);
  document.querySelectorAll("[data-checkout].btn").forEach(el=>armBuy(el,urls[el.dataset.checkout]||""));
  document.querySelectorAll("[data-subscribe].btn").forEach(el=>armBuy(el,S.subscriptionUrl||""));
- document.querySelectorAll(".status-line").forEach(el=>{
-  if(!el.textContent.trim()){
-   if(!anyLive && S.availability) el.textContent=S.availability;
-   else if(anyLive) el.hidden=true;
-  }
- });
+ const mainBuy=document.querySelector(".buybox .btn.buy"),bar=document.querySelector(".buybar");
+ if(mainBuy&&bar&&liveFor(bar.dataset.live||"")){
+  bar.hidden=false;
+  new IntersectionObserver(([e])=>{bar.hidden=e.isIntersecting;}).observe(mainBuy);
+ }
  document.querySelectorAll("[data-signin]").forEach(el=>{
   const url=String(S.storeSignInUrl||"").trim();
   const note=document.querySelector(".signin-note");
@@ -135,7 +117,7 @@
    let live=false;
    if(pageCheckout && pageCheckout.hasAttribute("data-subscribe")) live=weeklyLive;
    else if(pageCheckout) live=!!payhipHref(urls[pageCheckout.dataset.checkout]||"");
-   offer.availability=live?"https://schema.org/InStock":"https://schema.org/PreOrder";
+   offer.availability=live?"https://schema.org/InStock":"https://schema.org/OutOfStock";
    offer.priceCurrency=offer.priceCurrency||"USD";
    tag.textContent=JSON.stringify(data);
   }catch(e){}

@@ -6,8 +6,8 @@
 //   - a Payhip product key, such as AbCdE
 //   - https://payhip.com/b/AbCdE
 //   - https://payhip.com/buy?link=AbCdE
-// Leave a value as "" to keep that button on "Checkout opens soon."
-// No payment is taken while a value is empty. Do not invent URLs or IDs.
+// Leave a checkout URL as "" to show the prelaunch notice for that offer.
+// A Payhip key or buy link shows that offer's launch button. Do not invent URLs.
 window.SITE = {
   brand: "Proud Little Learners",
   email: "hello@proudlittlelearners.com",
@@ -19,6 +19,5 @@ window.SITE = {
   },
   subscriptionUrl: "",   // weekly plan key or Payhip buy link
   storeSignInUrl: "",    // full https URL to the Payhip customer sign-in page, for cancel.html
-  metaPixelId: "",       // numbers only; empty loads nothing and hides Pixel policy text
-  availability: "Checkout opens soon. No payment is taken yet."
+  metaPixelId: ""        // numbers only; empty loads nothing and hides Pixel policy text
 };
