@@ -271,6 +271,7 @@ footer.site .fine{margin-top:32px;padding-top:16px;border-top:1px solid rgba(255
 .foot{margin-top:32px}
 
 .sec,.band,.hero{scroll-margin-top:76px}
+#lesson,#packs,#research,#sources{scroll-margin-top:96px}
 @media(max-width:767px){
  .hero-grid{display:flex;flex-direction:column}
  .fold-problem{order:2}
@@ -416,6 +417,9 @@ body.menu-open{overflow:hidden;height:100dvh}
 .prompt{margin:12px 0 0;font-weight:700}
 .details-row{margin:12px 0 0;font-size:15px;font-weight:700}
 .btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+a.research-link{display:inline-block;margin-top:16px;font-weight:600;text-decoration:underline;background:none;border:0;width:auto;min-height:0;padding:0;color:var(--teal)}
+.offer-hold{font-weight:600;color:var(--navy)}
+.card-hold{margin:0 0 12px}
 .btn-row .btn{width:auto}
 .star-demo{display:flex;align-items:center;gap:2.6em;margin:20px 0;flex-wrap:wrap}
 .star-group{display:flex;gap:.3em}

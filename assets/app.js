@@ -63,6 +63,10 @@
  }
  document.querySelectorAll("[data-live]").forEach(el=>{el.hidden=!liveFor(el.dataset.live);});
  document.querySelectorAll("[data-soon]").forEach(el=>{el.hidden=liveFor(el.dataset.soon);});
+ const allClosed=!checkoutLive&&!weeklyLive;
+ document.querySelectorAll("[data-hold='all']").forEach(el=>{el.hidden=!allClosed;});
+ document.querySelectorAll("[data-hold='packs']").forEach(el=>{el.hidden=checkoutLive||allClosed;});
+ document.querySelectorAll("[data-hold='weekly']").forEach(el=>{el.hidden=weeklyLive||allClosed;});
  const pixelOn=!!(S.metaPixelId&&/^\d{5,20}$/.test(String(S.metaPixelId)));
  document.querySelectorAll("[data-pixel-policy]").forEach(el=>{el.hidden=!pixelOn;});
  document.querySelectorAll("[data-pixel-off]").forEach(el=>{el.hidden=pixelOn;});
