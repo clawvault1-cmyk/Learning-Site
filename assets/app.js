@@ -23,43 +23,35 @@
   window.addEventListener("resize",()=>fit(current()));
   fit(0);
  });
- function payhipKey(raw){
+ function checkoutHref(raw){
   const v=String(raw||"").trim();
-  if(!v)return "";
-  if(/^https?:\/\//i.test(v)){
-   try{
-    const u=new URL(v);
-    const q=u.searchParams.get("link");
-    if(q)return q;
-    const parts=u.pathname.split("/").filter(Boolean);
-    if((parts[0]==="b"||parts[0]==="buy")&&parts[1])return parts[1];
-   }catch(e){}
-   return "";
-  }
-  return v;
+  if(!/^https:\/\//i.test(v))return "";
+  try{const u=new URL(v);return u.protocol==="https:"?u.href:"";}catch(e){return "";}
  }
- function payhipHref(raw){
-  const key=payhipKey(raw);
-  return key?"https://payhip.com/buy?link="+encodeURIComponent(key):"";
+ function checkoutId(raw){
+  const href=checkoutHref(raw);
+  if(!href)return "";
+  const parts=new URL(href).pathname.split("/").filter(Boolean);
+  return parts.length?parts[parts.length-1]:"";
  }
  function trackBuy(el,key){
   if(typeof fbq!=="function"||!key)return;
   fbq("trackCustom","BuyClick",{content_name:el.dataset.contentName||"",content_ids:[key],value:3.99,currency:"USD"});
  }
  const urls=S.checkoutUrls||{};
- const checkoutLive=Object.keys(urls).some(k=>payhipHref(urls[k]));
- const weeklyLive=!!payhipHref(S.subscriptionUrl||"");
+ const checkoutLive=Object.keys(urls).some(k=>checkoutHref(urls[k]));
+ const weeklyLive=!!checkoutHref(S.subscriptionUrl||"");
  const anyLive=checkoutLive||weeklyLive;
  if(Array.isArray(C)){
   C.forEach(item=>{
-   item.status=payhipHref(urls[item.id]||"")?"available":"coming-soon";
+   item.status=checkoutHref(urls[item.id]||"")?"available":"coming-soon";
   });
  }
  function liveFor(key){
   if(key==="weekly")return weeklyLive;
   if(key==="packs")return checkoutLive;
   if(key==="any")return anyLive;
-  return !!payhipHref(urls[key]||"");
+  return !!checkoutHref(urls[key]||"");
  }
  document.querySelectorAll("[data-live]").forEach(el=>{el.hidden=!liveFor(el.dataset.live);});
  document.querySelectorAll("[data-soon]").forEach(el=>{el.hidden=liveFor(el.dataset.soon);});
@@ -71,7 +63,7 @@
  document.querySelectorAll("[data-pixel-policy]").forEach(el=>{el.hidden=!pixelOn;});
  document.querySelectorAll("[data-pixel-off]").forEach(el=>{el.hidden=pixelOn;});
  function armBuy(el,raw){
-  const href=payhipHref(raw),key=payhipKey(raw);
+  const href=checkoutHref(raw),key=checkoutId(raw);
   if(!href){el.hidden=true;el.removeAttribute("href");return;}
   el.hidden=false;
   el.href=href;
@@ -120,7 +112,7 @@
    const pageCheckout=document.querySelector("[data-checkout], [data-subscribe]");
    let live=false;
    if(pageCheckout && pageCheckout.hasAttribute("data-subscribe")) live=weeklyLive;
-   else if(pageCheckout) live=!!payhipHref(urls[pageCheckout.dataset.checkout]||"");
+   else if(pageCheckout) live=!!checkoutHref(urls[pageCheckout.dataset.checkout]||"");
    offer.availability=live?"https://schema.org/InStock":"https://schema.org/OutOfStock";
    offer.priceCurrency=offer.priceCurrency||"USD";
    tag.textContent=JSON.stringify(data);
@@ -133,7 +125,7 @@
   const view=document.querySelector("[data-pixel-view]");
   if(view){
    const raw=view.dataset.subscribe?S.subscriptionUrl:(urls[view.dataset.checkout]||"");
-   const key=payhipKey(raw);
+   const key=checkoutId(raw);
    const payload={content_name:view.dataset.contentName||view.dataset.subscribe||"",value:3.99,currency:"USD"};
    if(key)payload.content_ids=[key];
    fbq("track","ViewContent",payload);
