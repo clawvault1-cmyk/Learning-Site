@@ -34,9 +34,12 @@
   const parts=new URL(href).pathname.split("/").filter(Boolean);
   return parts.length?parts[parts.length-1]:"";
  }
+ function pixelPayload(name,key){
+  return {content_name:name||"",content_ids:key?[key]:[],value:3.99,currency:"USD"};
+ }
  function trackBuy(el,key){
   if(typeof fbq!=="function"||!key)return;
-  fbq("trackCustom","BuyClick",{content_name:el.dataset.contentName||"",content_ids:[key],value:3.99,currency:"USD"});
+  fbq("track","InitiateCheckout",pixelPayload(el.dataset.contentName||"",key));
  }
  const urls=S.checkoutUrls||{};
  const checkoutLive=Object.keys(urls).some(k=>checkoutHref(urls[k]));
@@ -126,9 +129,7 @@
   if(view){
    const raw=view.dataset.subscribe?S.subscriptionUrl:(urls[view.dataset.checkout]||"");
    const key=checkoutId(raw);
-   const payload={content_name:view.dataset.contentName||view.dataset.subscribe||"",value:3.99,currency:"USD"};
-   if(key)payload.content_ids=[key];
-   fbq("track","ViewContent",payload);
+   fbq("track","ViewContent",pixelPayload(view.dataset.contentName||view.dataset.subscribe||"",key));
   }
  }
  document.querySelectorAll('form[data-placeholder]').forEach(fm=>fm.addEventListener('submit',e=>{e.preventDefault();

@@ -16,5 +16,5 @@ window.SITE = {
   },
   subscriptionUrl: "https://proudlittlelearners.gumroad.com/l/weekly-kindergarten-math-plan",   // Weekly Kindergarten Math Plan on Gumroad
   storeSignInUrl: "https://app.gumroad.com/library",    // full https URL to the Gumroad Library, for cancel.html
-  metaPixelId: ""        // numbers only; empty loads nothing and hides Pixel policy text
+  metaPixelId: "1480060847576954"        // numbers only; empty loads nothing and hides Pixel policy text
 };
